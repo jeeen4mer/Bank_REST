@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/bank_rest}
+    username: ${DB_USERNAME:bank_user}
+    password: ${DB_PASSWORD:bank_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  liquibase:
+    change-log: classpath:db/migration/db.changelog-master.yaml
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:VGhpc0lzQVNlY3VyZVNlY3JldEtleUZvckJhbmtSZXN0QXBwbGljYXRpb24xMjM0NQ==}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:60}
+  crypto:
+    key: ${APP_CRYPTO_KEY:QmFua1Jlc3RTZWNyZXRLZXlGb3JDYXJkQ3J5cHRv}
